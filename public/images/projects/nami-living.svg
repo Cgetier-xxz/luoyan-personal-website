@@ -1,0 +1,12 @@
+<svg width="1200" height="1500" viewBox="0 0 1200 1500" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="1500" fill="#080808"/>
+  <rect x="72" y="72" width="1056" height="1356" rx="32" stroke="#2A2A2A" stroke-width="2"/>
+  <circle cx="600" cy="420" r="220" fill="#121212" stroke="#2F2F2F" stroke-width="2"/>
+  <rect x="240" y="760" width="720" height="20" rx="10" fill="#F5F5F5"/>
+  <rect x="320" y="812" width="560" height="14" rx="7" fill="#6B7280"/>
+  <rect x="160" y="960" width="280" height="360" rx="22" fill="#101010" stroke="#2A2A2A" stroke-width="2"/>
+  <rect x="460" y="960" width="280" height="360" rx="22" fill="#101010" stroke="#2A2A2A" stroke-width="2"/>
+  <rect x="760" y="960" width="280" height="360" rx="22" fill="#101010" stroke="#2A2A2A" stroke-width="2"/>
+  <text x="160" y="128" fill="#6B7280" font-family="Arial, Helvetica, sans-serif" font-size="28" letter-spacing="8">NAMI LIVING</text>
+  <text x="160" y="896" fill="#F5F5F5" font-family="Arial, Helvetica, sans-serif" font-size="90" font-weight="700">Commerce Refresh</text>
+</svg>

@@ -1,0 +1,34 @@
+.link,
+.socialLink {
+  transition:
+    color 220ms ease,
+    opacity 220ms ease,
+    transform 220ms ease;
+}
+
+.link:hover,
+.link:focus-visible {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.socialLink:hover,
+.socialLink:focus-visible {
+  color: rgba(255, 255, 255, 0.74) !important;
+  transform: translateY(-1px);
+}
+
+.socialLink svg {
+  display: block;
+}
+
+.socialLink img {
+  opacity: 0.72;
+  transition:
+    opacity 220ms ease,
+    transform 220ms ease;
+}
+
+.socialLink:hover img,
+.socialLink:focus-visible img {
+  opacity: 1;
+}

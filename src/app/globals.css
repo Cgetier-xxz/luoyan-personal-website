@@ -1,0 +1,851 @@
+@import url("https://fonts.googleapis.com/css2?family=ABeeZee:ital@0;1&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Inter:ital,wght@0,400;0,500;0,600;1,600&family=Orbitron:wght@400;500;700&family=Patika:wght@300;400;700&family=Rubik+Doodle+Shadow&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap");
+@import "tailwindcss";
+
+:root {
+  --background: #050505;
+  --foreground: #f5f5f5;
+  --muted: #a1a1aa;
+  --paper: rgba(255, 255, 255, 0.02);
+  --card: rgba(255, 255, 255, 0.03);
+  --border: rgba(255, 255, 255, 0.14);
+  --brand: #ffffff;
+  --brand-strong: #d4d4d8;
+  --accent: #ffffff;
+  --surface: #0a0a0a;
+  --line: rgba(255, 255, 255, 0.12);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-accent: var(--accent);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --font-sans: "Neue Haas Grotesk Display", "Avenir Next", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-display: "Neue Haas Grotesk Display", "Avenir Next", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  border-radius: 999px;
+  background: #fafafa;
+  color: #050505;
+  padding: 0.7rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  transform: translateY(-160%);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  box-shadow:
+    0 0 0 1px rgba(5, 5, 5, 0.12),
+    0 10px 30px rgba(0, 0, 0, 0.28);
+  outline: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+@layer base {
+  body {
+    font-feature-settings: "liga" 1, "kern" 1;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+}
+
+@layer utilities {
+  .obsidian-page {
+    background: #050505;
+  }
+
+  .obsidian-home {
+    position: relative;
+    min-height: 100vh;
+    overflow: clip;
+    background: #05060b;
+    color: #dcdcd9;
+  }
+
+  .obsidian-home *,
+  .obsidian-home *::before,
+  .obsidian-home *::after {
+    cursor: auto;
+  }
+
+  .obsidian-ui {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 2rem;
+    color: #dcdcd9;
+  }
+
+  .obsidian-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 2rem;
+    pointer-events: auto;
+    min-height: 3rem;
+    background: rgba(5, 5, 5, 0.12);
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .obsidian-nav-brand {
+    font-family: "Inter", "Avenir Next", "PingFang SC", sans-serif;
+    font-size: 1.125rem;
+    font-style: italic;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: -0.02em;
+    color: #fafafa;
+    cursor: pointer;
+  }
+
+  .obsidian-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+  }
+
+  .obsidian-nav-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2rem;
+    padding-inline: 0.15rem;
+    font-family: "Inter", "Avenir Next", "PingFang SC", sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.05em;
+    color: rgba(250, 250, 250, 0.56);
+    cursor: pointer;
+    transition:
+      opacity 220ms ease,
+      color 220ms ease,
+      box-shadow 220ms ease,
+      background-color 220ms ease;
+  }
+
+  .obsidian-nav-link[aria-current="page"] {
+    color: #fafafa;
+  }
+
+  .obsidian-nav-link:hover,
+  .obsidian-nav-link:focus-visible {
+    color: #fafafa;
+  }
+
+  .obsidian-nav-link:focus-visible {
+    outline: none;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+  }
+
+  .obsidian-title-wrap {
+    position: absolute;
+    top: 50%;
+    left: 2rem;
+    right: 2rem;
+    display: flex;
+    width: auto;
+    transform: translateY(-50%);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    text-align: left;
+    opacity: 1;
+    pointer-events: none;
+  }
+
+  .obsidian-subtitle {
+    margin-left: 1rem;
+    font-family: "Space Mono", monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+  }
+
+  .obsidian-title {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(6rem, 15vw, 18rem);
+    font-weight: 300;
+    line-height: 0.8;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .obsidian-title-italic {
+    padding-right: 1vw;
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .obsidian-intro {
+    max-width: 1120px;
+    font-family: "Inter", "Avenir Next", "PingFang SC", sans-serif;
+    font-size: clamp(3rem, 5.8vw, 5rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+    color: #fafafa;
+    text-wrap: pretty;
+  }
+
+  .obsidian-intro-name {
+    font-family: "Rubik Doodle Shadow", "Inter", sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+
+  .obsidian-right-beam {
+    position: absolute;
+    inset: -18% -4% -6% auto;
+    width: min(58vw, 680px);
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    mix-blend-mode: screen;
+    background:
+      radial-gradient(
+        ellipse at 82% 8%,
+        rgba(184, 222, 255, 0.24) 0%,
+        rgba(144, 190, 255, 0.14) 18%,
+        rgba(66, 101, 184, 0.08) 42%,
+        rgba(0, 0, 0, 0) 72%
+      ),
+      linear-gradient(
+        208deg,
+        rgba(198, 230, 255, 0.32) 0%,
+        rgba(134, 180, 255, 0.16) 14%,
+        rgba(56, 88, 166, 0.1) 34%,
+        rgba(24, 39, 89, 0.06) 56%,
+        rgba(0, 0, 0, 0) 78%
+      ),
+      linear-gradient(
+        188deg,
+        rgba(96, 132, 214, 0.08) 0%,
+        rgba(34, 50, 104, 0.05) 42%,
+        rgba(0, 0, 0, 0) 100%
+      );
+    filter: blur(14px);
+    transform-origin: top right;
+  }
+
+  .obsidian-type-cursor {
+    display: inline-block;
+    width: 0.08em;
+    height: 0.95em;
+    margin-left: 0.08em;
+    vertical-align: -0.08em;
+    background: rgba(250, 250, 250, 0.92);
+    animation: caret-blink 0.95s steps(1, end) infinite;
+  }
+
+  .obsidian-type-cursor.is-done {
+    opacity: 0;
+  }
+
+  .obsidian-projects {
+    width: min(100%, 80rem);
+    margin-inline: auto;
+    padding: 2.5rem 2.5rem 4.5rem;
+  }
+
+  .obsidian-projects-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: 4.5rem;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .obsidian-projects-meta-block {
+    font-family: "Inter", "Avenir Next", "PingFang SC", sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .obsidian-projects-meta-block-end {
+    min-width: 15rem;
+    text-align: right;
+  }
+
+  .obsidian-projects-meta-label,
+  .obsidian-projects-meta-value {
+    margin: 0;
+  }
+
+  .obsidian-projects-meta-label {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .obsidian-projects-meta-value {
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .obsidian-projects-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 4.5rem;
+  }
+
+  .obsidian-project-row {
+    display: grid;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .obsidian-project-row-1 {
+    grid-template-columns: minmax(0, 33.25rem) minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .obsidian-project-row-2 {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 36.25rem);
+    align-items: start;
+  }
+
+  .obsidian-project-row-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .obsidian-project-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    outline: none;
+    transition:
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 320ms ease;
+    transform-origin: center center;
+  }
+
+  .obsidian-project-card:hover,
+  .obsidian-project-card:focus-within {
+    transform: scale(1.02);
+  }
+
+  .obsidian-project-card:focus-visible,
+  .obsidian-project-card:focus-within {
+    border-radius: 0.875rem;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.24),
+      0 0 0 6px rgba(255, 255, 255, 0.04);
+  }
+
+  .obsidian-project-card-small {
+    min-height: 27.375rem;
+  }
+
+  .obsidian-project-media {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border: 2px solid #202020;
+    border-radius: 0.5rem;
+    background: #101010;
+  }
+
+  .obsidian-project-scrim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: rgba(0, 0, 0, 0.18);
+    transition:
+      opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .obsidian-project-media-large {
+    aspect-ratio: 532 / 452;
+  }
+
+  .obsidian-project-media-small {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .obsidian-project-image {
+    display: block;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    transition:
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .obsidian-project-image-qiao-top {
+    object-position: center top;
+  }
+
+  .obsidian-project-image-keli-top {
+    object-position: center top;
+  }
+
+  .obsidian-project-media:hover .obsidian-project-image,
+  .obsidian-project-card:hover .obsidian-project-image,
+  .obsidian-project-card:focus-within .obsidian-project-image,
+  .obsidian-project-media:focus-visible .obsidian-project-image {
+    transform: scale(1.03);
+    filter: brightness(1.03);
+  }
+
+  .obsidian-project-card:hover .obsidian-project-scrim,
+  .obsidian-project-card:focus-within .obsidian-project-scrim,
+  .obsidian-project-media:hover .obsidian-project-scrim,
+  .obsidian-project-media:focus-visible .obsidian-project-scrim {
+    opacity: 0;
+  }
+
+  .obsidian-project-copy-large {
+    padding-top: 1.3125rem;
+  }
+
+  .obsidian-project-copy-small,
+  .obsidian-project-copy-large {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .obsidian-project-copy-small {
+    padding-top: 1rem;
+  }
+
+  .obsidian-project-title {
+    display: inline-block;
+    font-family: "Inter", "Avenir Next", "PingFang SC", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: -0.035rem;
+    color: rgba(245, 245, 245, 0.82);
+  }
+
+  .obsidian-project-role {
+    margin-top: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.48);
+  }
+
+  .obsidian-project-card:hover .obsidian-project-title,
+  .obsidian-project-card:focus-within .obsidian-project-title {
+    color: #f5f5f5;
+  }
+
+  .obsidian-project-card:hover .obsidian-project-role,
+  .obsidian-project-card:focus-within .obsidian-project-role {
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .paper-panel {
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .soft-outline {
+    box-shadow: none;
+  }
+
+  .display-kicker {
+    letter-spacing: 0.28em;
+  }
+
+  .font-pingfang {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+      "Noto Sans SC", sans-serif;
+  }
+
+  .font-patika {
+    font-family: "Patika", "Avenir Next", "PingFang SC", sans-serif;
+  }
+
+  .font-abeezee {
+    font-family: "ABeeZee", "Avenir Next", "PingFang SC", sans-serif;
+  }
+
+  .font-orbix {
+    font-family: "Orbitron", "Avenir Next", "PingFang SC", sans-serif;
+  }
+
+  .story-stack > section {
+    animation: panel-in 820ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: opacity, transform;
+  }
+
+  .story-stack > section:nth-child(2n) {
+    animation-delay: 60ms;
+  }
+
+  .story-media img,
+  img.story-image {
+    transition:
+      transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .story-media {
+    transition:
+      border-color 500ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 500ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 500ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+      filter 620ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .story-media:hover img,
+  img.story-image:hover {
+    transform: scale(1.012);
+    filter: brightness(1.02);
+  }
+
+  .story-media:hover {
+    border-color: rgba(255, 255, 255, 0.24);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05);
+  }
+
+  .globe-hover-panel {
+    transition:
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .globe-hover-copy {
+    transition:
+      opacity 320ms ease,
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .globe-hover-panel:hover {
+    transform: translateY(-2px);
+  }
+
+  .globe-hover-panel:hover .story-media {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.08),
+      0 20px 40px rgba(0, 0, 0, 0.18);
+  }
+
+  .globe-hover-panel:hover .story-media img {
+    transform: scale(1.015);
+    filter: brightness(1.035);
+  }
+
+  .globe-hover-panel:hover .globe-hover-copy {
+    opacity: 1;
+    transform: translateY(-1px);
+  }
+
+  .globe-hover-panel:hover .globe-hover-copy p:first-child {
+    color: #fff;
+  }
+
+  .globe-hover-panel:hover .globe-hover-copy p:last-child {
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .focus-gallery .story-media {
+    opacity: 0.52;
+    filter: saturate(0.82) brightness(0.84);
+  }
+
+  .focus-gallery .story-media:hover {
+    opacity: 1;
+    filter: none;
+  }
+
+  .story-media[data-node-id="38:162"]:hover img {
+    transform: none;
+  }
+
+  .hero-stage > div:first-child img,
+  .hero-stage .hero-wordmark-image,
+  .hero-stage .hero-scrim {
+    transition:
+      transform 560ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 560ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 560ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 560ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hero-stage:hover > div:first-child img {
+    transform: scale(1.03);
+    filter: brightness(0.78);
+  }
+
+  .hero-stage:hover .hero-scrim {
+    background-color: rgba(0, 0, 0, 0.4);
+  }
+
+  .hero-stage:hover .hero-wordmark-image {
+    transform: scale(1.05);
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.3));
+  }
+}
+
+@media (max-width: 900px) {
+  .obsidian-ui {
+    padding: 1.25rem;
+  }
+
+  .obsidian-title-wrap {
+    left: 1.25rem;
+    right: 1.25rem;
+    gap: 0.75rem;
+  }
+
+  .obsidian-intro {
+    max-width: 100%;
+    font-size: clamp(2.35rem, 6.6vw, 4.2rem);
+  }
+
+  .obsidian-nav {
+    padding-inline: 1rem;
+  }
+
+  .obsidian-nav-links {
+    gap: 1.5rem;
+  }
+
+  .obsidian-projects {
+    padding-inline: 2rem;
+  }
+
+  .obsidian-projects-meta {
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .obsidian-projects-meta-block {
+    font-size: 1rem;
+  }
+
+  .obsidian-projects-meta-block-end {
+    min-width: 0;
+    text-align: left;
+  }
+
+  .obsidian-projects-grid {
+    gap: 3rem;
+  }
+
+  .obsidian-project-row-1 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .obsidian-project-row-1 > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .obsidian-project-row-2,
+  .obsidian-project-row-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .obsidian-project-card-small {
+    min-height: 24rem;
+  }
+
+  .obsidian-right-beam {
+    width: min(62vw, 420px);
+    filter: blur(15px);
+  }
+}
+
+@media (max-width: 640px) {
+  .obsidian-home {
+    min-height: 100svh;
+  }
+
+  .obsidian-ui {
+    min-height: 100svh;
+    padding: 1rem;
+  }
+
+  .obsidian-title-wrap {
+    top: 46%;
+    left: 1rem;
+    right: 1rem;
+  }
+
+  .obsidian-intro {
+    font-size: clamp(1.9rem, 8.4vw, 2.9rem);
+    letter-spacing: -0.03em;
+  }
+
+  .obsidian-nav {
+    gap: 1rem;
+    align-items: flex-start;
+    flex-direction: column;
+    padding-inline: 0.75rem;
+  }
+
+  .obsidian-nav-links {
+    gap: 1.1rem;
+    flex-wrap: wrap;
+  }
+
+  .obsidian-projects {
+    padding-inline: 1rem;
+    padding-bottom: 3rem;
+  }
+
+  .obsidian-projects-grid {
+    gap: 2.5rem;
+  }
+
+  .obsidian-projects-meta-block {
+    font-size: 0.95rem;
+  }
+
+  .obsidian-right-beam {
+    width: 74vw;
+    filter: blur(16px);
+  }
+
+  .obsidian-project-row-1,
+  .obsidian-project-row-2,
+  .obsidian-project-row-3 {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .obsidian-project-card-small {
+    min-height: 0;
+  }
+
+  .obsidian-project-media-large,
+  .obsidian-project-media-small {
+    aspect-ratio: 4 / 3;
+    flex: initial;
+  }
+
+  .obsidian-project-title {
+    font-size: 1.25rem;
+  }
+
+  .obsidian-project-role {
+    font-size: 0.95rem;
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes caret-blink {
+  0%,
+  48% {
+    opacity: 1;
+  }
+
+  49%,
+  100% {
+    opacity: 0;
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .story-stack > section {
+    animation: none;
+  }
+
+  .story-media img,
+  img.story-image,
+  .hero-stage > div:first-child img,
+  .hero-stage .hero-wordmark-image,
+  .hero-stage .hero-scrim {
+    transition: none;
+  }
+
+  .story-media:hover img,
+  img.story-image:hover {
+    transform: none;
+    filter: none;
+  }
+
+  .story-media:hover {
+    border-color: inherit;
+    box-shadow: none;
+  }
+
+  .hero-stage:hover > div:first-child img,
+  .hero-stage:hover .hero-wordmark-image,
+  .hero-stage:hover .hero-scrim {
+    transform: none;
+    filter: none;
+  }
+}
